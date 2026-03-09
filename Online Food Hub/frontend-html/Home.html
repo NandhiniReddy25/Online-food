@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Healthy Hub – Organic Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    header p {
+      margin: 5px 0 0;
+    }
+
+    /* ===== PROFILE BUTTON & DROPDOWN ===== */
+    .profile-menu {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .profile-icon {
+      cursor: pointer;
+      background: white;
+      color: #4CAF50;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .profile-icon:hover {
+      background: #e8f5e9;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 45px;
+      background: white;
+      min-width: 220px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      border-radius: 8px;
+      padding: 12px;
+      z-index: 1000;
+    }
+    .dropdown.show {
+      display: block;
+    }
+
+    .dropdown p {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .subtext {
+      font-size: 12px;
+      color: gray;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ddd;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #4CAF50;
+    }
+
+    .menu-item {
+      display: block;
+      padding: 8px;
+      font-size: 14px;
+      color: #333;
+      text-decoration: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .menu-item:hover {
+      background: #f1f1f1;
+    }
+
+    .logout-btn {
+      width: 100%;
+      border: none;
+      background: none;
+      text-align: left;
+      padding: 8px;
+      font-size: 14px;
+      color: red;
+      cursor: pointer;
+    }
+    .logout-btn:hover {
+      background: #fce4ec;
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #388E3C;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 14px 20px;
+      display: block;
+    }
+    nav a:hover {
+      background: #2E7D32;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: url("https://images.unsplash.com/photo-1506806732259-39c2d0268443") no-repeat center/cover;
+      height: 400px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 48px;
+      margin: 0;
+    }
+    .hero p {
+      font-size: 20px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER with Profile ===== -->
+  <header>
+    <h1>🌿 Healthy Hub</h1>
+    <p id="greetingText">Fresh. Healthy. Delivered to You.</p>
+
+    <!-- Profile Button & Dropdown -->
+    <div class="profile-menu">
+      <div class="profile-icon" onclick="toggleMenu()">👤 Profile</div>
+      <div class="dropdown" id="dropdownMenu">
+        <div class="user-info">
+          <div class="avatar" id="userAvatar">U</div>
+          <div>
+            <p><strong>Hello, <span id="profileUser"></span></strong></p>
+            <p class="subtext">Welcome to Healthy Hub</p>
+          </div>
+        </div>
+        <hr>
+        <a href="cart.html" class="menu-item">📦 My Orders</a>
+        <button class="menu-item logout-btn" id="logoutBtn">🚪 Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav>
+    <a href="Vegetables.html">Vegetables</a>
+    <a href="Fruits.html">Fruits</a>
+    <a href="Juices.html">Juices</a>
+    <a href="Grains and Porridge.html">Grains & Porridge</a>
+    <a href="cart.html">Cart</a>
+    <a href="contact.html">Contact</a>
+    <a href="Farmers.html">Farmers Details</a>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <h1>Eat Fresh, Live Well</h1>
+    <p>100% Organic | Farm Fresh | Eco-Friendly</p>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2025 Healthy Hub | Made with ❤</p>
+  </footer>
+
+  <script>
+    // --- Display logged-in user ---
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    const profileUser  = document.getElementById("profileUser");
+    const logoutBtn    = document.getElementById("logoutBtn");
+    const userAvatar   = document.getElementById("userAvatar");
+    const greetingText = document.getElementById("greetingText");
+
+    if (loggedInUser) {
+      profileUser.textContent = loggedInUser;
+      userAvatar.textContent = loggedInUser.charAt(0).toUpperCase();
+    } else {
+      // Redirect if no user found
+      window.location.href = "login.html";
+    }
+
+    // --- Dynamic greeting ---
+    function getGreeting() {
+      const hour = new Date().getHours();
+      if (hour < 12) return "🌞 Good Morning";
+      if (hour < 18) return "☀️ Good Afternoon";
+      return "🌙 Good Evening";
+    }
+    greetingText.textContent = `${getGreeting()}, ${loggedInUser}!`;
+
+    // --- Logout clears storage & redirects ---
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    });
+
+    // --- Toggle dropdown ---
+    function toggleMenu() {
+      document.getElementById("dropdownMenu").classList.toggle("show");
+    }
+
+    // --- Close dropdown if click outside ---
+    window.onclick = function(e) {
+      if (!e.target.matches('.profile-icon')) {
+        document.getElementById("dropdownMenu").classList.remove("show");
+      }
+    };
+  </script>
+</body>
+</html>

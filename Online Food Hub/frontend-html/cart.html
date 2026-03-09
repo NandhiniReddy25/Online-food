@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shopping Cart</title>
+  <style>
+    body {font-family: Arial, sans-serif; background:#f9f9f9; margin:0; padding:20px;}
+    h1 {text-align:center; color:#2E7D32;}
+    table {width:100%; border-collapse:collapse; margin:20px 0; background:#fff;
+           box-shadow:0 4px 6px rgba(0,0,0,0.1);}
+    th,td {padding:14px; text-align:center; border-bottom:1px solid #ddd;}
+    th {background:#4CAF50; color:#fff;}
+    .qty-btn {padding:4px 8px; background:#4CAF50; border:none; color:white;
+              cursor:pointer; border-radius:4px; margin:0 4px;}
+    .qty-btn:hover {background:#45a049;}
+    .remove-btn {background:#e53935; border:none; color:white; padding:5px 10px;
+                 border-radius:4px; cursor:pointer;}
+    .remove-btn:hover {background:#c62828;}
+    .total {text-align:right; font-size:20px; margin-top:20px; font-weight:bold;}
+    .back-home {display:block; margin:30px auto; padding:12px 20px; background:#388E3C;
+                color:#fff; border:none; border-radius:6px; font-size:16px;
+                text-decoration:none; text-align:center; width:180px;}
+    .back-home:hover {background:#2E7D32;}
+  </style>
+</head>
+<body>
+
+  <h1>🛒 Your Cart</h1>
+
+  <table id="cartTable">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Price (₹)</th>
+        <th>Quantity</th>
+        <th>Subtotal (₹)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="total" id="totalAmount">Total: ₹0</div>
+
+  <a href="Home.html" class="back-home">⬅ Back to Home</a>
+
+  <script>
+    // always re-fetch latest cart from localStorage
+    function getCart() {
+      return JSON.parse(localStorage.getItem("cart") || "[]");
+    }
+
+    const tbody = document.querySelector("#cartTable tbody");
+    const totalAmount = document.getElementById("totalAmount");
+
+    function renderCart() {
+      const cart = getCart();      // fetch fresh each time
+      tbody.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.price}</td>
+          <td>
+            <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+            ${item.quantity}
+            <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+          </td>
+          <td>${subtotal}</td>
+          <td><button class="remove-btn" onclick="removeItem(${index})">Remove</button></td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      totalAmount.textContent = `Total: ₹${total}`;
+    }
+
+    function changeQty(index, delta) {
+      const cart = getCart();
+      cart[index].quantity = Math.max(1, cart[index].quantity + delta);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function removeItem(index) {
+      const cart = getCart();
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>
